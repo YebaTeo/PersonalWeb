@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, .matrix, .matrix *));
+
+:root {
+  --bg: #f7f4ee;
+  --bg-subtle: #efeae0;
+  --surface: #ffffff;
+  --ink: #191815;
+  --ink-secondary: #45423b;
+  --ink-muted: #5c5850;
+  --accent: #a33b20;
+  --accent-surface: #f2e2dc;
+  --border: rgba(25, 24, 21, 0.14);
+  --border-ui: #878176;
+  --shadow-dialog: 0 24px 64px -16px rgba(25, 24, 21, 0.28);
+
+  /* Apple Liquid Glass Dock tokens (R-10: applied exclusively to the bottom dock) */
+  --glass-bg: rgba(247, 244, 238, 0.86);
+  --glass-border: rgba(25, 24, 21, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.75);
+  --glass-active-bg: rgba(25, 24, 21, 0.9);
+  --glass-active-ink: #f7f4ee;
+  --glass-shadow:
+    0 12px 32px -8px rgba(25, 24, 21, 0.2),
+    0 2px 6px rgba(25, 24, 21, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.dark {
+  --bg: #121110;
+  --bg-subtle: #1b1a18;
+  --surface: #22201d;
+  --ink: #f2efe8;
+  --ink-secondary: #c8c3b8;
+  --ink-muted: #a29c91;
+  --accent: #ec8266;
+  --accent-surface: #2c1d19;
+  --border: rgba(242, 239, 232, 0.14);
+  --border-ui: #6e6a62;
+  --shadow-dialog: 0 28px 72px -14px rgba(0, 0, 0, 0.72);
+
+  --glass-bg: rgba(26, 25, 23, 0.78);
+  --glass-border: rgba(242, 239, 232, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.16);
+  --glass-active-bg: rgba(242, 239, 232, 0.94);
+  --glass-active-ink: #121110;
+  --glass-shadow:
+    0 16px 38px -8px rgba(0, 0, 0, 0.68),
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.matrix {
+  --bg: #050906;
+  --bg-subtle: #0b140e;
+  --surface: #0f1c13;
+  --ink: #dcf7e3;
+  --ink-secondary: #9ecfb0;
+  --ink-muted: #78b58d;
+  --accent: #4ae383;
+  --accent-surface: #102818;
+  --border: rgba(74, 227, 131, 0.22);
+  --border-ui: #3d915d;
+  --shadow-dialog: 0 28px 72px -12px rgba(0, 0, 0, 0.85);
+
+  --glass-bg: rgba(9, 19, 12, 0.8);
+  --glass-border: rgba(74, 227, 131, 0.34);
+  --glass-highlight: rgba(184, 255, 208, 0.24);
+  --glass-active-bg: #4ae383;
+  --glass-active-ink: #050906;
+  --glass-shadow:
+    0 16px 40px -8px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(74, 227, 131, 0.08),
+    inset 0 1px 0 rgba(184, 255, 208, 0.24);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.matrix {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  /* R-39: Single base-layer cursor affordance for all enabled interactive controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* R-32: High-contrast visible focus indicator for keyboard navigation */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent-surface);
+    color: var(--ink);
+  }
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+.matrix .font-editorial {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Matrix reading stage: translucent dark scrim lets interactive rain part across the viewport while keeping WCAG AA contrast */
+.matrix .matrix-stage {
+  max-width: 64rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(5, 9, 6, 0.8);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+/* Apple iOS-style Liquid Glass floating bottom dock surface */
+.apple-glass {
+  background: linear-gradient(
+    180deg,
+    var(--glass-highlight) 0%,
+    transparent 16%
+  ),
+    var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dialog-elevation {
+  box-shadow: var(--shadow-dialog);
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  background-color: var(--ink);
+  color: var(--bg);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
